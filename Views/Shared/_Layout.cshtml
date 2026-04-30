@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Prestomart Dashboard</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PrestomartCrud.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand-wrapper">
+            <div class="brand-logo">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <span class="brand-name">Prestomart</span>
+        </div>
+
+        <nav>
+            <span class="nav-label">Menú Principal</span>
+            <ul class="nav-menu">
+                <li class="nav-item-pm">
+                    <a class="nav-link-pm @(ViewContext.RouteData.Values["controller"]?.ToString() == "Products" ? "active" : "")" 
+                       asp-controller="Products" asp-action="Index">
+                        <i class="fas fa-box"></i>
+                        <span>Inventario</span>
+                    </a>
+                </li>
+                <li class="nav-item-pm">
+                    <a class="nav-link-pm @(ViewContext.RouteData.Values["controller"]?.ToString() == "Categories" ? "active" : "")" 
+                       asp-controller="Categories" asp-action="Index">
+                        <i class="fas fa-tags"></i>
+                        <span>Categorías</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="d-flex gap-2">
+                <button class="btn btn-light rounded-circle shadow-sm position-relative" style="width: 40px; height: 40px;" id="notificationBell">
+                    <i class="fas fa-bell"></i>
+                </button>
+            </div>
+        </header>
+
+        @RenderBody()
+    </main>
+
+    <!-- Toasts Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Core Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/notifications.js" asp-append-version="true"></script>
+    
+    <script>
+        // Check for TempData messages from Server
+        @if (TempData["Success"] != null) {
+            <text>showToast('@TempData["Success"]', 'success');</text>
+        }
+        @if (TempData["Error"] != null) {
+            <text>showToast('@TempData["Error"]', 'error');</text>
+        }
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+>

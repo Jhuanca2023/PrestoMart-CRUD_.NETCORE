@@ -1,0 +1,41 @@
+@model PrestomartCrud.Models.Category
+
+@{
+    ViewData["Title"] = "Eliminar Categoría";
+}
+
+<div class="container-fluid px-4 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-5 col-lg-7">
+            <div class="card-pm shadow-lg border-0 text-center py-5 px-4 overflow-hidden position-relative">
+                <!-- Decorative Element -->
+                <div class="position-absolute" style="top: -20px; right: -20px; opacity: 0.05;">
+                    <i class="fas fa-tags fa-10x"></i>
+                </div>
+
+                <div class="icon-shape bg-light-danger text-danger rounded-circle mx-auto mb-4 shadow-sm" style="width: 80px; height: 80px; font-size: 2rem;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                
+                <h2 class="h4 font-weight-bold text-dark mb-3">¿Eliminar esta categoría?</h2>
+                <p class="text-muted mb-4 px-3">
+                    Estás a punto de borrar permanentemente la categoría:<br>
+                    <strong class="text-dark">"@Model.Name"</strong><br>
+                    <span class="small text-danger font-weight-bold mt-2 d-block">Afectará a @(Model.Products?.Count ?? 0) productos vinculados.</span>
+                </p>
+
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex flex-column gap-3 mt-4">
+                        <button type="submit" class="btn btn-danger-pm w-100 py-3 rounded-pill font-weight-bold shadow-sm transition-all hover-lift-sm">
+                            <i class="fas fa-check-circle mr-2"></i> SÍ, ELIMINAR CATEGORÍA
+                        </button>
+                        <a asp-action="Index" class="btn btn-light w-100 rounded-pill font-weight-bold text-muted py-3 transition-all">
+                            NO, CANCELAR
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,119 @@
+@model PrestomartCrud.Models.Product
+
+@{
+    ViewData["Title"] = "Detalle del Producto";
+}
+
+<div class="row justify-content-center">
+    <div class="col-xl-10">
+        <!-- Header & Navigation -->
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb bg-transparent p-0 mb-2">
+                        <li class="breadcrumb-item"><a asp-action="Index" class="text-muted">Inventario</a></li>
+                        <li class="breadcrumb-item active font-weight-bold" aria-current="page">Detalle</li>
+                    </ol>
+                </nav>
+                <h1 class="h3 font-weight-bold mb-0">@Model.Name</h1>
+                <p class="text-muted mb-0">Código de Referencia: <span class="badge badge-light px-2 py-1">@Model.Code</span></p>
+            </div>
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-pm-warning px-4 rounded-pill font-weight-bold text-dark" style="background: #ffc107;">
+                    <i class="fas fa-edit mr-2"></i> EDITAR
+                </a>
+                <button type="button" class="btn btn-outline-danger px-4 rounded-pill font-weight-bold" onclick="openDeleteModal('@Model.Id', '@Model.Name', '@Model.ImageUrl')">
+                    <i class="fas fa-trash-alt mr-2"></i> ELIMINAR
+                </button>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Left: Product Image & Quick Info -->
+            <div class="col-lg-5">
+                <div class="card-pm text-center mb-4 p-0 overflow-hidden">
+                    <div class="bg-light p-5 d-flex align-items-center justify-content-center" style="min-height: 400px;">
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl)) {
+                            <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid rounded-xl shadow-lg object-fit-cover" style="max-height: 350px;" />
+                        } else {
+                            <div class="text-muted">
+                                <i class="fas fa-box fa-6x mb-3"></i>
+                                <p class="font-weight-bold">Sin imagen disponible</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="card-pm">
+                    <h6 class="text-muted small text-uppercase font-weight-bold mb-4">Estado de Existencias</h6>
+                    <div class="row text-center">
+                        <div class="col-6 border-right">
+                            <p class="text-muted extra-small mb-1">STOCK ACTUAL</p>
+                            <h2 class="font-weight-bold mb-0 @(Model.Stock <= Model.MinStock ? "text-danger" : "text-success")">@Model.Stock</h2>
+                            <p class="small font-weight-bold mb-0">@Model.Unit</p>
+                        </div>
+                        <div class="col-6">
+                            <p class="text-muted extra-small mb-1">MÍNIMO REQUERIDO</p>
+                            <h2 class="font-weight-bold mb-0 text-muted">@Model.MinStock</h2>
+                            <p class="small font-weight-bold mb-0 text-muted">Alerta de reposición</p>
+                        </div>
+                    </div>
+                    @if (Model.Stock <= Model.MinStock) {
+                        <div class="alert alert-danger rounded-xl mt-4 mb-0 border-0">
+                            <i class="fas fa-exclamation-circle mr-2"></i> <strong>Atención:</strong> Stock por debajo del nivel crítico.
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Right: Technical Details -->
+            <div class="col-lg-7">
+                <div class="card-pm mb-4">
+                    <h5 class="font-weight-bold mb-4 pb-2 border-bottom">Especificaciones Técnicas</h5>
+                    
+                    <div class="row mb-4">
+                        <div class="col-sm-6">
+                            <label class="text-muted extra-small font-weight-bold text-uppercase d-block mb-1">Precio Unitario</label>
+                            <h4 class="text-danger font-weight-bold">S/ @Model.Price.ToString("F2")</h4>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="text-muted extra-small font-weight-bold text-uppercase d-block mb-1">Categoría</label>
+                            <span class="badge badge-warning px-3 py-2 rounded-pill font-weight-bold">@Model.CategoryName</span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-sm-6">
+                            <label class="text-muted extra-small font-weight-bold text-uppercase d-block mb-1">Proveedor</label>
+                            <p class="font-weight-bold text-dark"><i class="fas fa-truck-moving mr-2 text-muted"></i> @Model.Supplier</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="text-muted extra-small font-weight-bold text-uppercase d-block mb-1">Vencimiento</label>
+                            <p class="font-weight-bold text-dark"><i class="fas fa-calendar-day mr-2 text-muted"></i> @(string.IsNullOrEmpty(Model.ExpirationDate) ? "No especifica" : Model.ExpirationDate)</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label class="text-muted extra-small font-weight-bold text-uppercase d-block mb-1">Descripción Detallada</label>
+                        <p class="text-dark bg-light p-3 rounded-lg" style="min-height: 100px;">
+                            @(string.IsNullOrEmpty(Model.Description) ? "Sin descripción técnica adicional." : Model.Description)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card-pm">
+                    <h6 class="text-muted small text-uppercase font-weight-bold mb-3">Información del Sistema</h6>
+                    <div class="d-flex align-items-center text-muted">
+                        <i class="fas fa-history mr-2"></i>
+                        <span>Registrado el: <strong>@DateTimeOffset.FromUnixTimeMilliseconds(Model.RegistrationDate).DateTime.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+</div>
+
+<partial name="_DeleteModal" />

@@ -1,0 +1,51 @@
+<!-- Shared Delete Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-xl overflow-hidden">
+            <div class="modal-body text-center py-5 px-4">
+                <div class="icon-shape bg-light-danger text-danger rounded-circle mx-auto mb-4" style="width: 72px; height: 72px; font-size: 1.8rem;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h4 class="font-weight-bold text-dark mb-3">¿Confirmar eliminación?</h4>
+                <p class="text-muted mb-4">
+                    Estás a punto de borrar permanentemente:<br>
+                    <strong id="deleteItemName" class="text-dark"></strong><br>
+                    <span class="small text-danger font-weight-bold mt-2 d-block" id="deleteItemWarning"></span>
+                </p>
+                
+                <div id="deleteItemImageWrapper" class="mb-4 mx-auto rounded-lg overflow-hidden border d-none" style="width: 100px; height: 100px;">
+                    <img id="deleteItemImage" src="" class="w-100 h-100 object-fit-cover" />
+                </div>
+
+                <form id="deleteForm" method="post" action="">
+                    @Html.AntiForgeryToken()
+                    <div class="d-flex flex-column gap-2">
+                        <button type="submit" class="btn btn-danger-pm w-100 py-3 rounded-pill font-weight-bold shadow-sm">
+                            SÍ, ELIMINAR REGISTRO
+                        </button>
+                        <button type="button" class="btn btn-light w-100 rounded-pill font-weight-bold text-muted py-3 mt-2" data-bs-dismiss="modal">
+                            NO, CANCELAR
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openDeleteModal(id, name, imageUrl, controller = 'Products', warning = 'Esta acción no se puede deshacer.') {
+        $("#deleteItemName").text(name);
+        $("#deleteItemWarning").text(warning);
+        $("#deleteForm").attr("action", "/" + controller + "/Delete/" + id);
+        
+        if (imageUrl && imageUrl !== "") {
+            $("#deleteItemImage").attr("src", imageUrl);
+            $("#deleteItemImageWrapper").removeClass("d-none");
+        } else {
+            $("#deleteItemImageWrapper").addClass("d-none");
+        }
+        
+        $("#deleteModal").modal('show');
+    }
+</script>

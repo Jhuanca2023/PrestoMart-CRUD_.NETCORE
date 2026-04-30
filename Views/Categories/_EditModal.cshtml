@@ -1,0 +1,49 @@
+<!-- Modal de Edición de Categoría -->
+<div class="modal fade" id="editCategoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-xl overflow-hidden">
+            <div class="modal-body p-4">
+                <div class="text-center mb-4">
+                    <div class="icon-shape bg-light-warning text-warning rounded-circle mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h4 class="font-weight-bold text-dark">Modificar Categoría</h4>
+                </div>
+
+                <form id="editCatForm" method="post" action="">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" id="editCatId" name="Id" />
+                    
+                    <div class="form-group mb-3">
+                        <label class="small font-weight-bold text-muted mb-2">NOMBRE DE LA CATEGORÍA</label>
+                        <input type="text" id="editCatName" name="Name" class="form-control border rounded-pill px-3 py-2 w-100" required />
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="small font-weight-bold text-muted mb-2">ICONO (FONTAWESOME)</label>
+                        <input type="text" id="editCatIcon" name="Icon" class="form-control border rounded-pill px-3 py-2 w-100" />
+                    </div>
+
+                    <div class="d-flex flex-column gap-2">
+                        <button type="submit" class="btn btn-warning w-100 py-3 rounded-pill font-weight-bold text-white shadow-sm" style="background: var(--pm-secondary); border: none;">
+                            ACTUALIZAR CAMBIOS
+                        </button>
+                        <button type="button" class="btn btn-light w-100 rounded-pill font-weight-bold text-muted py-3 mt-2" data-bs-dismiss="modal">
+                            CANCELAR
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openEditCategoryModal(id, name, icon) {
+        $("#editCatId").val(id);
+        $("#editCatName").val(name);
+        $("#editCatIcon").val(icon);
+        $("#editCatForm").attr("action", "/Categories/Edit/" + id);
+        $("#editCategoryModal").modal('show');
+    }
+</script>

@@ -1,0 +1,58 @@
+@model PrestomartCrud.Models.Product
+
+@{
+    ViewData["Title"] = "Eliminar Producto";
+}
+
+<div class="container-fluid px-4 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-5 col-lg-7">
+            <div class="card-pm shadow-lg border-0 text-center py-5 px-4 overflow-hidden position-relative">
+                <!-- Decorative Element -->
+                <div class="position-absolute" style="top: -20px; right: -20px; opacity: 0.05;">
+                    <i class="fas fa-trash fa-10x"></i>
+                </div>
+
+                <div class="icon-shape bg-light-danger text-danger rounded-circle mx-auto mb-4 shadow-sm" style="width: 80px; height: 80px; font-size: 2rem;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                
+                <h2 class="h4 font-weight-bold text-dark mb-3">¿Confirmar eliminación?</h2>
+                <p class="text-muted mb-4 px-3">
+                    Estás a punto de borrar permanentemente el producto:<br>
+                    <strong class="text-dark">"@Model.Name"</strong><br>
+                    <span class="small text-danger font-weight-bold mt-2 d-block">Esta acción no se puede deshacer.</span>
+                </p>
+
+                @if (!string.IsNullOrEmpty(Model.ImageUrl)) {
+                    <div class="mb-4 mx-auto rounded-lg overflow-hidden border shadow-xs" style="width: 100px; height: 100px;">
+                        <img src="@Model.ImageUrl" class="w-100 h-100 object-fit-cover" />
+                    </div>
+                }
+
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex flex-column gap-3 mt-4">
+                        <button type="submit" class="btn btn-danger w-100 py-3 rounded-pill font-weight-bold shadow-sm transition-all hover-lift-sm">
+                            <i class="fas fa-check-circle mr-2"></i> SÍ, ELIMINAR PRODUCTO
+                        </button>
+                        <a asp-action="Index" class="btn btn-light w-100 rounded-pill font-weight-bold text-muted py-3 transition-all">
+                            NO, CANCELAR
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .icon-shape { display: flex; align-items: center; justify-content: center; }
+    .bg-light-danger { background-color: rgba(220, 53, 69, 0.08); }
+    .btn-danger { background-color: #dc3545; border: none; }
+    .btn-danger:hover { background-color: #bb2d3b; }
+    .transition-all { transition: all 0.2s ease; }
+    .hover-lift-sm:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3); }
+    .object-fit-cover { object-fit: cover; }
+    .gap-3 { gap: 0.75rem; }
+</style>
