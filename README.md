@@ -88,4 +88,4 @@ dotnet run
 
 
 ---
-Desarrollado como una solución robusta para la gestión de inventarios.
+
